@@ -45,7 +45,7 @@
 copy .env.example .env
 
 # 2. Install JS dependencies
-npm install --legacy-peer-deps
+npm install
 
 # 3. Run Express + Vite (local SQLite DB initializes automatically)
 npm run dev

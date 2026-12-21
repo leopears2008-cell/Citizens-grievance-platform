@@ -34,7 +34,7 @@ jobs:
           java-version: '21'
 
       - name: Install Node dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci
 
       - name: Install Python AI service dependencies
         run: pip install -r ai-service/requirements.txt
