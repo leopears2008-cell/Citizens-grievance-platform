@@ -1,0 +1,110 @@
+[
+  {
+    "model_name": "tfidf-char-logreg",
+    "model_version": "1.0.0",
+    "task_type": "nlp_classifier",
+    "dataset_version": "synthetic-benchmark-v1 (pipeline verification only)",
+    "train_size": 30,
+    "test_size": 10,
+    "is_experimental": true,
+    "metrics": {
+      "accuracy": 0.3,
+      "macro_precision": 0.25,
+      "macro_recall": 0.375,
+      "macro_f1": 0.2917,
+      "per_class": {
+        "Electricity & Power": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Encroachment & Parks": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Public Health & Fogging": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Roads & Potholes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Sanitation & Drainage": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "Street Light": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "Transport & Traffic": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Water Supply": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1.0
+        },
+        "accuracy": 0.3,
+        "macro avg": {
+          "precision": 0.25,
+          "recall": 0.375,
+          "f1-score": 0.29166666666666663,
+          "support": 10.0
+        },
+        "weighted avg": {
+          "precision": 0.2,
+          "recall": 0.3,
+          "f1-score": 0.2333333333333333,
+          "support": 10.0
+        }
+      }
+    },
+    "baseline_metrics": {
+      "majority_class_accuracy": 0.125
+    },
+    "notes": "Small multilingual benchmark (Tamil/English/Tanglish) for pipeline verification only. Retrain on authorized anonymized historical grievances for production.",
+    "created_at": "2026-12-21T16:09:29.929144Z"
+  },
+  {
+    "model_name": "hist-gbr-lag-7",
+    "model_version": "1.0.0",
+    "task_type": "volume_forecast",
+    "dataset_version": "synthetic-seasonal-60d-benchmark-v1",
+    "train_size": 43,
+    "test_size": 10,
+    "is_experimental": true,
+    "metrics": {
+      "history_days": 60,
+      "train_samples": 43,
+      "test_samples": 10,
+      "mae": 0.81,
+      "rmse": 1.0,
+      "baseline_mae": 1.637,
+      "baseline_rmse": 1.836,
+      "beats_baseline": true
+    },
+    "baseline_metrics": {
+      "baseline_mae": 1.637,
+      "baseline_rmse": 1.836
+    },
+    "notes": "Synthetic seasonal benchmark verifying chronological split and baseline comparison. Never presented as live city data.",
+    "created_at": "2026-12-21T16:09:30.431018Z"
+  }
+]

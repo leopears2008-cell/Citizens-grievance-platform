@@ -1,0 +1,27 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local SQLite database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Generated ML binary weights (keep evaluation_report.json)
+ai-service/model_artifacts/*.joblib
+ai-service/model_artifacts/*.pt

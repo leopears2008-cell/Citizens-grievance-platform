@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Java for the Firestore emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Node dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Python AI service dependencies
+        run: pip install -r ai-service/requirements.txt
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Run backend API, RBAC, and SQLite tests
+        run: npm run test:backend
+
+      - name: Run Python AI service tests
+        run: npm run test:ai
+
+      - name: Test Firestore security rules
+        run: npm test
+
+      - name: Build production assets and server
+        run: npm run build
